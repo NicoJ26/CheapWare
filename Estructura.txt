@@ -1,0 +1,28 @@
+comparador-precios/
+│
+├── frontend/
+│   └── Next.js
+│
+├── backend/
+│   └── Rust/
+│       ├── api/
+│       ├── processor/
+│       ├── normalizer/
+│       └── scheduler/
+│
+├── scrapers/
+│   ├── python/
+│   │   ├── base/
+│   │   ├── stores/
+│   │   │   ├── mercadolibre/
+│   │   │   ├── fravega/
+│   │   │   └── musimundo/
+│   │   └── requirements.txt
+│
+├── config/
+│   └── stores.json
+│
+├── database/
+│   └── migrations/
+│
+└── README.md
