@@ -26,3 +26,14 @@ comparador-precios/
 │   └── migrations/
 │
 └── README.md
+
+
+Componente	Tecnología
+
+Frontend	    Next.js + TypeScript
+Motor	        Rust
+Scraping	    Python + Playwright
+Base de datos	PostgreSQL
+Backend/API	    Rust
+Hosting	        Railway
+Repositorio	    GitHub
