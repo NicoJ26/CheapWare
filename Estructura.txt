@@ -1,30 +1,37 @@
-comparador-precios/
-│
-├── frontend/
-│   └── Next.js
+CheapWare/
 │
 ├── backend/
-│   └── Rust/
-│       ├── api/
-│       ├── processor/
-│       ├── normalizer/
-│       └── scheduler/
+│   │
+│   ├── rust/
+│   │   ├── Cargo.toml
+│   │   └── crates/
+│   │       ├── api/
+│   │       └── core/
+│   │           └── src/
+│   │               ├── normalizer/
+│   │               ├── processor/
+│   │               └── scheduler/
+│   │
+│   └── python/
+│       ├── scrapers/
+│       │   ├── base/
+│       │   └── stores/
+│       ├── extractors/
+│       └── requirements.txt
 │
-├── scrapers/
-│   ├── python/
-│   │   ├── base/
-│   │   ├── stores/
-│   │   │   ├── mercadolibre/
-│   │   │   ├── fravega/
-│   │   │   └── musimundo/
-│   │   └── requirements.txt
+├── frontend/
+│   └── nextjs/
 │
 ├── config/
-│   └── stores.json
+│   └── stores/
 │
 ├── database/
 │   └── migrations/
 │
+├── docs/
+│
+├── .env.example
+├── .gitignore
 └── README.md
 
 
@@ -37,3 +44,39 @@ Base de datos	PostgreSQL
 Backend/API	    Rust
 Hosting	        Railway
 Repositorio	    GitHub
+
+
+Componente	    Responsabilidad
+
+API	            Comunicación con el frontend
+Core	        Lógica central del sistema
+Normalizer	    Identificar productos equivalentes
+Processor	    Procesar y comparar precios
+Scheduler	    Coordinar actualizaciones
+Scrapers	    Extraer información de tiendas
+Database	    Guardar productos y precios
+
+
+###### BORRAR ######
+Instalar rustc https://rustup.rs/?utm_source=chatgpt.com
+    Seleccioná la opción 1 (Proceed with standard installation). Y dsp sig y sig
+    rustc --version
+    cargo --version
+    rustup --version
+
+
+
+
+cd Back\Rust
+
+cargo init --name cheapware-api Api --bin
+
+cargo init --name cheapware-core Core --lib
+
+cargo test --workspace
+
+
+
+Api: será el servidor que recibirá las solicitudes del frontend.
+
+Core: será el motor que procesará productos, precios y comparaciones.
