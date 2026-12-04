@@ -80,3 +80,11 @@ cargo test --workspace
 Api: será el servidor que recibirá las solicitudes del frontend.
 
 Core: será el motor que procesará productos, precios y comparaciones.
+
+
+SI AL EJECUTAR EL TEST DA ERROR PROBAR:
+$env:Path += ";$env:USERPROFILE\.cargo\bin"     Busca la ruta de instalacion
+cargo --version
+cargo test --workspace   Ejecuta las pruebas
+
+Siempre dentro de la ruta Back/Rust
