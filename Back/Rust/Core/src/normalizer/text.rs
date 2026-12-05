@@ -1,3 +1,4 @@
+
 use regex::Regex;
 use std::sync::LazyLock;
 
@@ -7,17 +8,18 @@ pub fn normalize_name(name: &str) -> String {
 
     // Normalización de acentos.
     normalized = normalized
-        .replace("á", "a")
-        .replace("é", "e")
-        .replace("í", "i")
-        .replace("ó", "o")
-        .replace("ú", "u")
-        .replace("ü", "u")
-        .replace("ñ", "n");
+        .replace('á', "a")
+        .replace('é', "e")
+        .replace('í', "i")
+        .replace('ó', "o")
+        .replace('ú', "u")
+        .replace('ü', "u")
+        .replace('ñ', "n");
 
     // Normalización de pulgadas.
-    static INCHES: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r#"(\d+)\s*(?:""|''|″|")"#).unwrap());
+    static INCHES: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r#"(\d+(?:[.,]\d+)?)\s*(?:"|″|''|´´)"#).unwrap()
+    });
 
     normalized = INCHES
         .replace_all(&normalized, "$1 pulgadas")

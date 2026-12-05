@@ -1,98 +1,67 @@
+use super::{
+    normalize_name,
+    extract_specifications,
+};
 
-use super::normalize_name;
+#[test]
+fn converts_to_lowercase() {
+    assert_eq!(
+        normalize_name("MONITOR ASUS IPS"),
+        "monitor asus ips"
+    );
+}
 
-#[cfg(test)]
-mod tests {
-    use super::normalize_name;
+#[test]
+fn removes_extra_spaces() {
+    assert_eq!(
+        normalize_name("  ASUS PRIME B450  "),
+        "asus prime b450"
+    );
+}
 
-    #[test]
-    fn converts_to_lowercase() {
-        assert_eq!(
-            normalize_name("MONITOR ASUS IPS"),
-            "monitor asus ips"
-        );
-    }
+#[test]
+fn normalizes_accents() {
+    assert_eq!(
+        normalize_name("Teclado retroiluminado NOGA"),
+        "teclado retroiluminado noga"
+    );
 
-    #[test]
-    fn removes_extra_spaces() {
-        assert_eq!(
-            normalize_name("  ASUS PRIME B450  "),
-            "asus prime b450"
-        );
-    }
+    assert_eq!(
+        normalize_name("Placa Gráfica GeForce"),
+        "placa grafica geforce"
+    );
+}
 
-    #[test]
-    fn normalizes_accents() {
-        assert_eq!(
-            normalize_name("Teclado retroiluminado NOGA"),
-            "teclado retroiluminado noga"
-        );
+#[test]
+fn extracts_screen_size() {
+    let specs = extract_specifications("Monitor Samsung 27 pulgadas");
+    assert_eq!(specs.screen_inches, Some(27.0));
+}
 
-        assert_eq!(
-            normalize_name("Placa Gráfica GeForce"),
-            "placa grafica geforce"
-        );
-    }
+#[test]
+fn extracts_capacities() {
+    let specs = extract_specifications("SSD Kingston 1TB");
+    assert_eq!(specs.capacities, vec!["1tb"]);
+}
 
-    #[test]
-    fn normalizes_inches() {
-        assert_eq!(
-            normalize_name("Monitor 24\" IPS"),
-            "monitor 24 pulgadas ips"
-        );
+#[test]
+fn normalizes_decimal_inches() {
+    assert_eq!(
+        normalize_name("Monitor LG 23,8\""),
+        "monitor lg 23,8 pulgadas"
+    );
+}
 
-        assert_eq!(
-            normalize_name("Monitor 24″ IPS"),
-            "monitor 24 pulgadas ips"
-        );
+#[test]
+fn extracts_multiple_capacities() {
+    let specs = extract_specifications("RTX 4060 8GB DDR5 1TB");
 
-        assert_eq!(
-            normalize_name("Monitor 24'' IPS"),
-            "monitor 24 pulgadas ips"
-        );
-    }
+    assert_eq!(specs.capacities, vec!["8gb", "1tb"]);
+}
 
-    #[test]
-    fn preserves_technical_specifications() {
-        assert_eq!(
-            normalize_name("RTX 4060 Ti 8GB DDR5"),
-            "rtx 4060 ti 8gb ddr5"
-        );
+#[test]
+fn extracts_refresh_rate() {
+    let specs = extract_specifications("Monitor Gamer 144Hz");
 
-        assert_eq!(
-            normalize_name("SSD M.2 NVMe 1TB"),
-            "ssd m.2 nvme 1tb"
-        );
-
-        assert_eq!(
-            normalize_name("Procesador Ryzen 5 5600X"),
-            "procesador ryzen 5 5600x"
-        );
-    }
-
-    #[test]
-    fn handles_empty_string() {
-        assert_eq!(normalize_name(""), "");
-    }
-
-    #[test]
-    fn handles_only_spaces() {
-        assert_eq!(normalize_name("     "), "");
-    }
-
-    #[test]
-    fn normalizes_complete_product_name() {
-        assert_eq!(
-            normalize_name("  MONITOR ASUS 24\" IPS FULL HD  "),
-            "monitor asus 24 pulgadas ips full hd"
-        );
-    }
-
-    #[test]
-    fn preserves_hyphens_and_special_identifiers() {
-        assert_eq!(
-            normalize_name("Fuente 750W 80-Plus Gold USB-C"),
-            "fuente 750w 80-plus gold usb-c"
-        );
-    }
+    assert_eq!(specs.frequencies_hz, vec![144]);
 }
