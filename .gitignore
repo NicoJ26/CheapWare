@@ -1,0 +1,15 @@
+# Rust
+target/
+
+# Node / Next.js
+node_modules/
+.next/
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Secretos
+.env
+.env.local
