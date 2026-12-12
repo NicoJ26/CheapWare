@@ -1,0 +1,95 @@
+CheapWare/
+│
+├── backend/
+│   │
+│   ├── rust/
+│   │   ├── Cargo.toml
+│   │   └── crates/
+│   │       ├── api/
+│   │       └── core/
+│   │           └── src/
+                    normalizer/
+                    │        │
+                    │        ├── mod.rs
+                    │        ├── text.rs
+                    │        ├── specifications.rs
+                    │        └── tests.rs
+│   │               ├── processor/
+│   │               └── scheduler/
+│   │
+│   └── python/
+│       ├── scrapers/
+│       │   ├── base/
+│       │   └── stores/
+│       ├── extractors/
+│       └── requirements.txt
+│
+├── frontend/
+│   └── nextjs/
+│
+├── config/
+│   └── stores/
+│
+├── database/
+│   └── migrations/
+│
+├── docs/
+│
+├── .env.example
+├── .gitignore
+└── README.md
+
+
+Componente	Tecnología
+
+Frontend	    Next.js + TypeScript
+Motor	        Rust
+Scraping	    Python + Playwright
+Base de datos	PostgreSQL
+Backend/API	    Rust
+Hosting	        Railway
+Repositorio	    GitHub
+
+
+Componente	    Responsabilidad
+
+API	            Comunicación con el frontend
+Core	        Lógica central del sistema
+Normalizer	    Identificar productos equivalentes
+Processor	    Procesar y comparar precios
+Scheduler	    Coordinar actualizaciones
+Scrapers	    Extraer información de tiendas
+Database	    Guardar productos y precios
+
+
+###### BORRAR ######
+Instalar rustc https://rustup.rs/?utm_source=chatgpt.com
+    Seleccioná la opción 1 (Proceed with standard installation). Y dsp sig y sig
+    rustc --version
+    cargo --version
+    rustup --version
+
+
+
+
+cd Back\Rust
+
+cargo init --name cheapware-api Api --bin
+
+cargo init --name cheapware-core Core --lib
+
+cargo test --workspace
+
+
+
+Api: será el servidor que recibirá las solicitudes del frontend.
+
+Core: será el motor que procesará productos, precios y comparaciones.
+
+
+SI AL EJECUTAR EL TEST DA ERROR PROBAR:
+$env:Path += ";$env:USERPROFILE\.cargo\bin"     Busca la ruta de instalacion
+cargo --version
+cargo test --workspace   Ejecuta las pruebas
+
+Siempre dentro de la ruta Back/Rust

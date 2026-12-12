@@ -1,15 +1,57 @@
-# Rust
-target/
+# RUST
 
-# Node / Next.js
+# Archivos generados por Cargo
+**/target/
+
+# Archivos temporales
+*.rs.bk
+
+
+# PYTHON
+
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+
+# NODE / NEXT.JS
+
 node_modules/
 .next/
+out/
+dist/
+build/
+coverage/
 
-# Python
-__pycache__/
-.venv/
-*.pyc
 
-# Secretos
+# ENVIRONMENT
+
 .env
-.env.local
+.env.*
+!.env.example
+
+
+# EDITORES
+
+.vscode/
+.idea/
+
+
+# SISTEMA
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# LOGS
+
+*.log
+npm-debug.log*
