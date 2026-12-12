@@ -1,3 +1,4 @@
+
 use super::{
     extract_specifications,
     normalize_name,
@@ -40,9 +41,13 @@ fn extracts_screen_size() {
 }
 
 #[test]
-fn extracts_capacities() {
+fn extracts_storage_capacity() {
     let specs = extract_specifications("SSD Kingston 1TB");
-    assert_eq!(specs.capacities, vec!["1tb"]);
+
+    assert_eq!(
+        specs.storage_capacities,
+        vec![1_000_000_000_000]
+    );
 }
 
 #[test]
@@ -54,10 +59,32 @@ fn normalizes_decimal_inches() {
 }
 
 #[test]
-fn extracts_multiple_capacities() {
-    let specs = extract_specifications("RTX 4060 8GB DDR5 1TB");
+fn extracts_ram_and_storage_capacities() {
+    let specs = extract_specifications(
+        "Notebook Lenovo 16GB DDR4 SSD 512GB"
+    );
 
-    assert_eq!(specs.capacities, vec!["8gb", "1tb"]);
+    assert_eq!(
+        specs.ram_capacities,
+        vec![16_000_000_000]
+    );
+
+    assert_eq!(
+        specs.storage_capacities,
+        vec![512_000_000_000]
+    );
+
+    assert!(specs.other_capacities.is_empty());
+}
+
+#[test]
+fn keeps_unclassified_capacities_separate() {
+    let specs = extract_specifications("RTX 4060 8GB");
+
+    assert_eq!(
+        specs.other_capacities,
+        vec![8_000_000_000]
+    );
 }
 
 #[test]
@@ -66,7 +93,6 @@ fn extracts_refresh_rate() {
 
     assert_eq!(specs.frequencies_hz, vec![144]);
 }
-
 
 #[test]
 fn extracts_resolutions() {
@@ -114,5 +140,92 @@ fn does_not_detect_hd_inside_other_words() {
     assert_eq!(
         extract_specifications("Producto con tecnología avanzada"),
         ProductSpecifications::default()
+    );
+}
+
+#[test]
+fn detects_video_memory() {
+    let specs = extract_specifications(
+        "Placa de video RTX 4060 8GB GDDR6"
+    );
+
+    assert_eq!(
+        specs.video_memory_capacities,
+        vec![8_000_000_000]
+    );
+
+    assert!(specs.ram_capacities.is_empty());
+    assert!(specs.storage_capacities.is_empty());
+}
+
+#[test]
+fn separates_ram_video_memory_and_storage() {
+    let specs = extract_specifications(
+        "PC 16GB DDR4 RTX 4060 8GB GDDR6 SSD 1TB"
+    );
+
+    assert_eq!(
+        specs.ram_capacities,
+        vec![16_000_000_000]
+    );
+
+    assert_eq!(
+        specs.video_memory_capacities,
+        vec![8_000_000_000]
+    );
+
+    assert_eq!(
+        specs.storage_capacities,
+        vec![1_000_000_000_000]
+    );
+
+    assert!(specs.other_capacities.is_empty());
+}
+
+#[test]
+fn normalizes_equivalent_decimal_capacities() {
+    let one_tb = extract_specifications("SSD 1TB");
+    let thousand_gb = extract_specifications("SSD 1000GB");
+
+    assert_eq!(
+        one_tb.storage_capacities,
+        thousand_gb.storage_capacities
+    );
+}
+
+#[test]
+fn normalizes_decimal_capacity_values() {
+    let specs = extract_specifications("SSD 1.5TB");
+
+    assert_eq!(
+        specs.storage_capacities,
+        vec![1_500_000_000_000]
+    );
+}
+
+#[test]
+fn recognizes_binary_capacity_units() {
+    let specs = extract_specifications("SSD 1GiB");
+
+    assert_eq!(
+        specs.storage_capacities,
+        vec![1_073_741_824]
+    );
+}
+
+#[test]
+fn normalizes_ram_and_video_memory() {
+    let specs = extract_specifications(
+        "PC 16GB DDR4 RTX 4060 8GB GDDR6"
+    );
+
+    assert_eq!(
+        specs.ram_capacities,
+        vec![16_000_000_000]
+    );
+
+    assert_eq!(
+        specs.video_memory_capacities,
+        vec![8_000_000_000]
     );
 }

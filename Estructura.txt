@@ -8,14 +8,19 @@ CheapWare/
 │   │       ├── api/
 │   │       └── core/
 │   │           └── src/
-                    normalizer/
-                    │        │
-                    │        ├── mod.rs
-                    │        ├── text.rs
-                    │        ├── specifications.rs
-                    │        └── tests.rs
-│   │               ├── processor/
-│   │               └── scheduler/
+│   |                normalizer/
+│   |                 │         │
+│   |                 │         ├── mod.rs
+|   |                 │         ├── text.rs
+|   |                 │         ├── specifications.rs
+|   |                 │         └── tests.rs
+│   │                 ├── processor/
+│   │                 │         │
+│   │                 │         ├── mod.rs
+│   │                 │         ├── text.rs
+│   │                 │         ├── specifications.rs
+│   │                 │         └── tests.rs
+│   │                 └── scheduler/
 │   │
 │   └── python/
 │       ├── scrapers/
