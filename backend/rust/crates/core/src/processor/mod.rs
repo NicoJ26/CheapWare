@@ -1,17 +1,21 @@
-
 pub mod specifications;
 pub mod text;
-
+pub mod identity;
+pub use self::text::name_similarity;
 pub use self::specifications::{
     compare_specifications,
     SpecificationMatch,
 };
 
-pub use self::text::name_similarity;
 
 use crate::normalizer::extract_specifications;
 
 use self::text::has_conflicting_model;
+
+use self::identity::{
+    has_conflicting_brand,
+    has_conflicting_category,
+};
 
 /// Similitud mínima para considerar dos productos candidatos.
 const SIMILARITY_THRESHOLD: u8 = 80;
@@ -54,7 +58,10 @@ pub fn process_products(
         compare_specifications(&first_specs, &second_specs);
 
     // Determinar el resultado final.
-    let decision = if has_conflicting_model(first_name, second_name) {
+    let decision = if has_conflicting_brand(first_name, second_name)
+        || has_conflicting_category(first_name, second_name)
+        || has_conflicting_model(first_name, second_name)
+    {
         MatchDecision::Rejected
     } else if similarity < SIMILARITY_THRESHOLD {
         MatchDecision::Rejected

@@ -278,3 +278,75 @@ fn rejects_products_with_different_tool_models() {
 
     assert_eq!(result.decision, MatchDecision::Rejected);
 }
+
+#[test]
+fn rejects_products_with_different_brands() {
+    let result = process_products(
+        "Taladro Bosch GSB 13",
+        "Taladro Makita GSB 13",
+    );
+
+    assert_eq!(result.decision, MatchDecision::Rejected);
+}
+
+#[test]
+fn rejects_products_with_different_brands_despite_same_model() {
+    let result = process_products(
+        "Amoladora DeWalt 750W",
+        "Amoladora Bosch 750W",
+    );
+
+    assert_eq!(result.decision, MatchDecision::Rejected);
+}
+
+#[test]
+fn rejects_products_with_different_categories() {
+    let result = process_products(
+        "Taladro Bosch GSB 13",
+        "Amoladora Bosch GSB 13",
+    );
+
+    assert_eq!(result.decision, MatchDecision::Rejected);
+}
+
+#[test]
+fn rejects_products_from_different_product_families() {
+    let result = process_products(
+        "Monitor Samsung 27 pulgadas",
+        "Notebook Samsung 27 pulgadas",
+    );
+
+    assert_eq!(result.decision, MatchDecision::Rejected);
+}
+
+#[test]
+fn detects_brand_conflicts_directly() {
+    assert!(super::identity::has_conflicting_brand(
+        "Taladro Bosch GSB 13",
+        "Taladro Makita GSB 13",
+    ));
+}
+
+#[test]
+fn does_not_detect_brand_conflict_when_same() {
+    assert!(!super::identity::has_conflicting_brand(
+        "Taladro Bosch GSB 13",
+        "Taladro Bosch GSB 13",
+    ));
+}
+
+#[test]
+fn detects_category_conflicts_directly() {
+    assert!(super::identity::has_conflicting_category(
+        "Taladro Bosch",
+        "Amoladora Bosch",
+    ));
+}
+
+#[test]
+fn does_not_detect_category_conflict_when_same() {
+    assert!(!super::identity::has_conflicting_category(
+        "Taladro Bosch GSB 13",
+        "Taladro Bosch GSB 16",
+    ));
+}
