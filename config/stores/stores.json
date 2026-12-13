@@ -1,0 +1,15 @@
+{
+  "maximus": {
+    "name": "Maximus Gaming Hardware",
+    "base_url": "https://www.maximus.com.ar",
+    "delay_seconds": [
+      2,
+      4
+    ],
+    "categories": {
+      "placas-de-video": "https://www.maximus.com.ar/Productos/Placas-De-Video/maximus.aspx?/CAT=48/SCAT=-1/M=-1/OR=1/PAGE={page}/",
+      "procesadores": "https://www.maximus.com.ar/Productos/Microprocesadores/maximus.aspx?/CAT=52/SCAT=-1/M=-1/OR=1/PAGE={page}/",
+      "perifericos": "https://www.maximus.com.ar/Productos/Perifericos/maximus.aspx?/CAT=10/SCAT=-1/M=-1/OR=1/PAGE={page}/"
+    }
+  }
+}
