@@ -14,7 +14,7 @@ static CAPACITY_REGEX: LazyLock<Regex> = LazyLock::new(|| {
 /// Detecta familias de productos con identificadores de modelo.
 static MODEL_REGEX: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?i)\b(ideapad|thinkpad|galaxy|gsb)\s*-?\s*([a-z]?\d+[a-z]?)\b"
+        r"(?i)\b(ideapad|thinkpad)\s*-?\s*([a-z]?\d+[a-z]?)\b"
     )
     .unwrap()
 });

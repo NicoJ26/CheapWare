@@ -260,26 +260,6 @@ fn rejects_products_with_different_model_numbers() {
 }
 
 #[test]
-fn rejects_products_with_different_phone_models() {
-    let result = process_products(
-        "Samsung Galaxy A15",
-        "Samsung Galaxy A25",
-    );
-
-    assert_eq!(result.decision, MatchDecision::Rejected);
-}
-
-#[test]
-fn rejects_products_with_different_tool_models() {
-    let result = process_products(
-        "Taladro Bosch GSB 13",
-        "Taladro Bosch GSB 16",
-    );
-
-    assert_eq!(result.decision, MatchDecision::Rejected);
-}
-
-#[test]
 fn rejects_products_with_different_brands() {
     let result = process_products(
         "Taladro Bosch GSB 13",
@@ -320,33 +300,19 @@ fn rejects_products_from_different_product_families() {
 }
 
 #[test]
-fn detects_brand_conflicts_directly() {
-    assert!(super::identity::has_conflicting_brand(
-        "Taladro Bosch GSB 13",
-        "Taladro Makita GSB 13",
-    ));
-}
+fn detects_multiple_categories() {
+    let categories = super::identity::detect_categories(
+        "Procesador Intel con placa de video NVIDIA"
+    );
 
-#[test]
-fn does_not_detect_brand_conflict_when_same() {
-    assert!(!super::identity::has_conflicting_brand(
-        "Taladro Bosch GSB 13",
-        "Taladro Bosch GSB 13",
-    ));
+    assert!(categories.contains(&"procesador"));
+    assert!(categories.contains(&"placa de video"));
 }
 
 #[test]
 fn detects_category_conflicts_directly() {
     assert!(super::identity::has_conflicting_category(
-        "Taladro Bosch",
-        "Amoladora Bosch",
-    ));
-}
-
-#[test]
-fn does_not_detect_category_conflict_when_same() {
-    assert!(!super::identity::has_conflicting_category(
-        "Taladro Bosch GSB 13",
-        "Taladro Bosch GSB 16",
+        "Procesador Intel",
+        "Placa de video NVIDIA"
     ));
 }

@@ -20,62 +20,179 @@ const BRANDS: &[&str] = &[
     "dell",
     "kingston",
     "logitech",
+    "intel",
+    "amd",
+    "nvidia",
+    "gigabyte",
+    "msi",
+    "asrock",
+    "asustek",
+    "corsair",
+    "hyperx",
+    "crucial",
+    "western digital",
+    "seagate",
+    "cooler master",
+    "thermaltake",
+    "seasonic",
+    "evga",
+    "nzxt",
+    "razer",
+    "redragon",
+    "noga",
 ];
 
-/// Categorías generales de productos.
+/// Categorías de hardware y software para PC.
 const CATEGORIES: &[(&str, &[&str])] = &[
-    ("taladro", &["taladro", "atornillador", "rotomartillo"]),
-    ("amoladora", &["amoladora", "esmeriladora"]),
-    ("monitor", &["monitor", "pantalla"]),
-    ("notebook", &["notebook", "laptop", "computadora portatil"]),
-    ("telefono", &["celular", "telefono", "smartphone"]),
-    ("ssd", &["ssd", "unidad de estado solido"]),
-    ("disco rigido", &["disco rigido", "hdd"]),
-    ("memoria ram", &["memoria ram", "ram"]),
-    ("teclado", &["teclado"]),
-    ("mouse", &["mouse", "raton"]),
-    ("amoladora", &["amoladora", "esmeriladora"]),
-    ("pintura", &["pintura", "latex"]),
-    ("enduido", &["enduido"]),
-    ("cable", &["cable", "conductor electrico"]),
-    ("disyuntor", &["disyuntor"]),
+    // Procesadores.
+    ("procesador", &[
+        "procesador",
+        "cpu",
+    ]),
+
+    // Placas de video.
+    ("placa de video", &[
+        "placa de video",
+        "tarjeta grafica",
+        "gpu",
+        "geforce",
+        "radeon",
+    ]),
+
+    // Memorias RAM.
+    ("memoria ram", &[
+        "memoria ram",
+        "ram",
+    ]),
+
+    // Almacenamiento.
+    ("almacenamiento", &[
+        "ssd",
+        "hdd",
+        "disco rigido",
+        "disco duro",
+        "nvme",
+        "unidad de estado solido",
+    ]),
+
+    // Motherboards.
+    ("motherboard", &[
+        "motherboard",
+        "placa madre",
+        "placa base",
+    ]),
+
+    // Monitores.
+    ("monitor", &[
+        "monitor",
+        "pantalla",
+    ]),
+
+    // Fuentes de alimentación.
+    ("fuente", &[
+        "fuente de alimentacion",
+        "fuente atx",
+        "fuente sfx",
+        "power supply",
+    ]),
+
+    // Refrigeración.
+    ("refrigeracion", &[
+        "cooler",
+        "disipador",
+        "refrigeracion liquida",
+    ]),
+
+    // Gabinetes.
+    ("gabinete", &[
+        "gabinete",
+        "case",
+    ]),
+
+    // Periféricos.
+    ("teclado", &[
+        "teclado",
+    ]),
+    ("mouse", &[
+        "mouse",
+        "raton",
+    ]),
+    ("auriculares", &[
+        "auriculares",
+        "headset",
+    ]),
+
+    // Software.
+    ("sistema operativo", &[
+        "windows",
+        "linux",
+        "sistema operativo",
+    ]),
+    ("antivirus", &[
+        "antivirus",
+        "seguridad informatica",
+    ]),
+    ("software", &[
+        "software",
+        "licencia digital",
+        "suite ofimatica",
+    ]),
 ];
 
 fn contains_term(name: &str, term: &str) -> bool {
     format!(" {name} ").contains(&format!(" {term} "))
 }
 
-/// Devuelve la marca reconocida, si existe.
-fn detect_brand(name: &str) -> Option<&'static str> {
+/// Devuelve todas las marcas reconocidas en un producto.
+pub(crate) fn detect_brands(name: &str) -> Vec<&'static str> {
     let normalized = normalize_name(name);
 
-    BRANDS.iter().copied().find(|brand| {
-        contains_term(&normalized, brand)
-    })
+    BRANDS
+        .iter()
+        .copied()
+        .filter(|brand| contains_term(&normalized, brand))
+        .collect()
 }
 
-/// Devuelve la categoría reconocida, si existe.
-fn detect_category(name: &str) -> Option<&'static str> {
+/// Devuelve todas las categorías reconocidas en un producto.
+pub(crate) fn detect_categories(name: &str) -> Vec<&'static str> {
     let normalized = normalize_name(name);
 
-    CATEGORIES.iter().find_map(|(category, terms)| {
-        terms.iter().any(|term| contains_term(&normalized, term))
-            .then_some(*category)
-    })
+    CATEGORIES
+        .iter()
+        .filter_map(|(category, terms)| {
+            terms
+                .iter()
+                .any(|term| contains_term(&normalized, term))
+                .then_some(*category)
+        })
+        .collect()
 }
 
-/// Comprueba si ambos productos tienen marcas conocidas diferentes.
+/// Comprueba si dos productos tienen marcas conocidas diferentes.
 pub(crate) fn has_conflicting_brand(first: &str, second: &str) -> bool {
-    match (detect_brand(first), detect_brand(second)) {
-        (Some(a), Some(b)) => a != b,
-        _ => false,
+    let first_brands = detect_brands(first);
+    let second_brands = detect_brands(second);
+
+    if first_brands.is_empty() || second_brands.is_empty() {
+        return false;
     }
+
+    !first_brands
+        .iter()
+        .any(|brand| second_brands.contains(brand))
 }
 
-/// Comprueba si ambos productos pertenecen a categorías diferentes.
+/// Comprueba si dos productos pertenecen a categorías diferentes.
 pub(crate) fn has_conflicting_category(first: &str, second: &str) -> bool {
-    match (detect_category(first), detect_category(second)) {
-        (Some(a), Some(b)) => a != b,
-        _ => false,
+    let first_categories = detect_categories(first);
+    let second_categories = detect_categories(second);
+
+    if first_categories.is_empty() || second_categories.is_empty() {
+        return false;
     }
+
+    !first_categories
+        .iter()
+        .any(|category| second_categories.contains(category))
 }
