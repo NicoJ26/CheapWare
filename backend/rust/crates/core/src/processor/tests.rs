@@ -316,3 +316,128 @@ fn detects_category_conflicts_directly() {
         "Placa de video NVIDIA"
     ));
 }
+
+#[test]
+fn rejects_different_gpu_models() {
+    let result = process_products(
+        "Placa de video Nvidia GeForce RTX 4060 8GB",
+        "Placa de video Nvidia GeForce RTX 4070 8GB",
+    );
+
+    assert_eq!(result.decision, MatchDecision::Rejected);
+}
+
+#[test]
+fn rejects_gpu_with_ti_suffix() {
+    let result = process_products(
+        "Placa de video Nvidia GeForce RTX 4060 8GB",
+        "Placa de video Nvidia GeForce RTX 4060 Ti 8GB",
+    );
+
+    assert_eq!(result.decision, MatchDecision::Rejected);
+}
+
+#[test]
+fn rejects_super_versus_ti_super() {
+    assert!(super::text::has_conflicting_model(
+        "Placa de video RTX 4070 Super",
+        "Placa de video RTX 4070 Ti Super",
+    ));
+}
+
+#[test]
+fn rejects_cpu_models_with_different_suffix_or_number() {
+    assert!(super::text::has_conflicting_model(
+        "Procesador Intel Core i5 12400F",
+        "Procesador Intel Core i5 12400",
+    ));
+
+    assert!(super::text::has_conflicting_model(
+        "Procesador Intel Core i5 12400F",
+        "Procesador Intel Core i5 12600F",
+    ));
+
+    assert!(super::text::has_conflicting_model(
+        "Procesador AMD Ryzen 5 5600",
+        "Procesador AMD Ryzen 5 5600X",
+    ));
+}
+
+#[test]
+fn rejects_monitors_with_different_model_codes() {
+    let result = process_products(
+        "Monitor LG 24 pulgadas 24MK400H",
+        "Monitor LG 24 pulgadas 24MP400",
+    );
+
+    assert_eq!(result.decision, MatchDecision::Rejected);
+}
+
+#[test]
+fn rejects_ram_with_different_frequency() {
+    let result = process_products(
+        "Memoria RAM Kingston Fury 16GB DDR4 3200MHz",
+        "Memoria RAM Kingston Fury 16GB DDR4 3600MHz",
+    );
+
+    assert_eq!(
+        result.specification_match,
+        SpecificationMatch::Incompatible(
+            vec!["Frecuencias".to_string()]
+        )
+    );
+
+    assert_eq!(result.decision, MatchDecision::Rejected);
+}
+
+#[test]
+fn accepts_same_ram_with_equivalent_frequency() {
+    let result = process_products(
+        "Memoria RAM Kingston Fury 16GB DDR4 3200MHz",
+        "Memoria RAM Kingston Fury 16 GB DDR4 3200 MHz",
+    );
+
+    assert_eq!(result.decision, MatchDecision::Candidate);
+}
+
+#[test]
+fn same_model_written_differently_is_not_a_conflict() {
+    // Pegado o separado, con guion o sin él.
+    assert!(!super::text::has_conflicting_model(
+        "Placa de video RTX4060 8GB",
+        "Placa de video RTX 4060 8GB",
+    ));
+
+    assert!(!super::text::has_conflicting_model(
+        "Lenovo IdeaPad3",
+        "Lenovo IdeaPad 3",
+    ));
+
+    // Capacidades, pulgadas, frecuencias y generación no son modelo.
+    assert!(!super::text::has_conflicting_model(
+        "Monitor Samsung 27\" Full HD 75Hz 1920x1080",
+        "Monitor Samsung 27 pulgadas FHD 75 Hz",
+    ));
+
+    assert!(!super::text::has_conflicting_model(
+        "Memoria DDR4 16GB 3200MHz",
+        "Memoria DDR5 16GB 3200MHz",
+    ));
+}
+
+#[test]
+fn extra_part_numbers_are_not_a_conflict() {
+    // Una tienda agrega el código de fábrica y la otra no.
+    assert!(!super::text::has_conflicting_model(
+        "Placa de video Nvidia RTX 4060 8GB",
+        "Placa de video Nvidia RTX 4060 8GB Gigabyte GV-N4060GAMING OC",
+    ));
+}
+
+#[test]
+fn names_without_model_identifiers_are_not_a_conflict() {
+    assert!(!super::text::has_conflicting_model(
+        "Teclado Logitech mecanico",
+        "Teclado Logitech inalambrico",
+    ));
+}

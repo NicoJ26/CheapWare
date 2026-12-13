@@ -229,3 +229,39 @@ fn normalizes_ram_and_video_memory() {
         vec![8_000_000_000]
     );
 }
+
+
+#[test]
+fn extracts_memory_frequency_in_mhz() {
+    let specs = extract_specifications(
+        "Memoria RAM Kingston Fury 16GB DDR4 3200MHz"
+    );
+
+    assert_eq!(specs.frequencies_hz, vec![3_200_000_000]);
+}
+
+#[test]
+fn extracts_frequency_with_space_and_decimals() {
+    assert_eq!(
+        extract_specifications("Procesador 3,6 GHz").frequencies_hz,
+        vec![3_600_000_000]
+    );
+
+    assert_eq!(
+        extract_specifications("Memoria DDR5 6000 MHz").frequencies_hz,
+        vec![6_000_000_000]
+    );
+}
+
+#[test]
+fn frequencies_in_different_units_are_comparable() {
+    assert_eq!(
+        extract_specifications("Monitor 144Hz").frequencies_hz,
+        vec![144]
+    );
+
+    assert_eq!(
+        extract_specifications("Memoria 3200MHz").frequencies_hz,
+        extract_specifications("Memoria 3200 mhz").frequencies_hz
+    );
+}

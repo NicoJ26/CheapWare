@@ -17,8 +17,9 @@ pub struct ProductSpecifications {
     /// Capacidades que no pudieron clasificarse.
     pub other_capacities: Vec<u64>,
 
-    /// Frecuencias encontradas.
-    pub frequencies_hz: Vec<u32>,
+    /// Frecuencias encontradas, siempre expresadas en Hz
+    /// ("3200 MHz" se guarda como 3_200_000_000).
+    pub frequencies_hz: Vec<u64>,
 
     /// Resolución de pantalla.
     pub resolution: Option<String>,
@@ -255,15 +256,34 @@ pub fn extract_specifications(name: &str) -> ProductSpecifications {
     specs.other_capacities.sort_unstable();
 
 
-    // Frecuencias en Hz.
+    // Frecuencias: Hz, kHz, MHz y GHz, convertidas a Hz.
     static FREQUENCY: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r"(?i)\b(\d+)\s*hz\b").unwrap()
+        Regex::new(r"(?i)\b(\d+(?:[.,]\d+)?)\s*(ghz|mhz|khz|hz)\b").unwrap()
     });
 
-    specs.frequencies_hz = FREQUENCY
-        .captures_iter(&normalized)
-        .filter_map(|c| c.get(1)?.as_str().parse::<u32>().ok())
-        .collect();
+    for captures in FREQUENCY.captures_iter(&normalized) {
+        let (Some(number), Some(unit)) = (captures.get(1), captures.get(2))
+        else {
+            continue;
+        };
+
+        let Ok(value) = number.as_str().replace(',', ".").parse::<f64>()
+        else {
+            continue;
+        };
+
+        let multiplier = match unit.as_str().to_lowercase().as_str() {
+            "ghz" => 1_000_000_000_f64,
+            "mhz" => 1_000_000_f64,
+            "khz" => 1_000_f64,
+            _ => 1_f64,
+        };
+
+        specs.frequencies_hz.push((value * multiplier).round() as u64);
+    }
+
+    // Ordenar para comparar sin depender del orden en el nombre.
+    specs.frequencies_hz.sort_unstable();
 
     // Generación de memoria RAM.
     static MEMORY: LazyLock<Regex> = LazyLock::new(|| {
