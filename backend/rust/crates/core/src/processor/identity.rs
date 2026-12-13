@@ -1,4 +1,3 @@
-
 use crate::normalizer::normalize_name;
 
 /// Marcas conocidas para la primera versión.
@@ -45,98 +44,59 @@ const BRANDS: &[&str] = &[
 /// Categorías de hardware y software para PC.
 const CATEGORIES: &[(&str, &[&str])] = &[
     // Procesadores.
-    ("procesador", &[
-        "procesador",
-        "cpu",
-    ]),
-
+    ("procesador", &["procesador", "cpu"]),
     // Placas de video.
-    ("placa de video", &[
+    (
         "placa de video",
-        "tarjeta grafica",
-        "gpu",
-        "geforce",
-        "radeon",
-    ]),
-
+        &[
+            "placa de video",
+            "tarjeta grafica",
+            "gpu",
+            "geforce",
+            "radeon",
+        ],
+    ),
     // Memorias RAM.
-    ("memoria ram", &[
-        "memoria ram",
-        "ram",
-    ]),
-
+    ("memoria ram", &["memoria ram", "ram"]),
     // Almacenamiento.
-    ("almacenamiento", &[
-        "ssd",
-        "hdd",
-        "disco rigido",
-        "disco duro",
-        "nvme",
-        "unidad de estado solido",
-    ]),
-
+    (
+        "almacenamiento",
+        &[
+            "ssd",
+            "hdd",
+            "disco rigido",
+            "disco duro",
+            "nvme",
+            "unidad de estado solido",
+        ],
+    ),
     // Motherboards.
-    ("motherboard", &[
-        "motherboard",
-        "placa madre",
-        "placa base",
-    ]),
-
+    ("motherboard", &["motherboard", "placa madre", "placa base"]),
     // Monitores.
-    ("monitor", &[
-        "monitor",
-        "pantalla",
-    ]),
-
+    ("monitor", &["monitor", "pantalla"]),
     // Fuentes de alimentación.
-    ("fuente", &[
-        "fuente de alimentacion",
-        "fuente atx",
-        "fuente sfx",
-        "power supply",
-    ]),
-
+    ("fuente", &["fuente", "power supply"]),
     // Refrigeración.
-    ("refrigeracion", &[
-        "cooler",
-        "disipador",
-        "refrigeracion liquida",
-    ]),
-
+    (
+        "refrigeracion",
+        &["cooler", "disipador", "refrigeracion liquida"],
+    ),
     // Gabinetes.
-    ("gabinete", &[
-        "gabinete",
-        "case",
-    ]),
-
+    ("gabinete", &["gabinete", "case"]),
     // Periféricos.
-    ("teclado", &[
-        "teclado",
-    ]),
-    ("mouse", &[
-        "mouse",
-        "raton",
-    ]),
-    ("auriculares", &[
-        "auriculares",
-        "headset",
-    ]),
-
+    ("teclado", &["teclado"]),
+    ("mouse", &["mouse", "raton"]),
+    ("auriculares", &["auriculares", "headset"]),
     // Software.
-    ("sistema operativo", &[
-        "windows",
-        "linux",
+    (
         "sistema operativo",
-    ]),
-    ("antivirus", &[
-        "antivirus",
-        "seguridad informatica",
-    ]),
-    ("software", &[
+        &["windows", "linux", "sistema operativo"],
+    ),
+    ("antivirus", &["antivirus", "seguridad informatica"]),
+    (
         "software",
-        "licencia digital",
-        "suite ofimatica",
-    ]),
+        &["software", "licencia digital", "suite ofimatica"],
+    ),
 ];
 
 fn contains_term(name: &str, term: &str) -> bool {

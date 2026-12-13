@@ -1,4 +1,3 @@
-
 use regex::Regex;
 use std::sync::LazyLock;
 
@@ -17,13 +16,10 @@ pub fn normalize_name(name: &str) -> String {
         .replace('ñ', "n");
 
     // Normalización de pulgadas.
-    static INCHES: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r#"(\d+(?:[.,]\d+)?)\s*(?:"|″|''|´´)"#).unwrap()
-    });
+    static INCHES: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r#"(\d+(?:[.,]\d+)?)\s*(?:"|″|''|´´)"#).unwrap());
 
-    normalized = INCHES
-        .replace_all(&normalized, "$1 pulgadas")
-        .to_string();
+    normalized = INCHES.replace_all(&normalized, "$1 pulgadas").to_string();
 
     // Eliminación de espacios innecesarios.
     normalized
