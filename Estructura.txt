@@ -98,3 +98,7 @@ cargo --version
 cargo test --workspace   Ejecuta las pruebas
 
 Siempre dentro de la ruta Back/Rust
+
+
+Para compilar la API desde \backend\rust         cargo check -p cheapware-api
+Para iniciar el servidor                         cargo run -p cheapware-api
