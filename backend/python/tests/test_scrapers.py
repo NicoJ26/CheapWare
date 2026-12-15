@@ -1,3 +1,4 @@
+import pytest
 from decimal import Decimal
 
 from scrapers.base.prices import parse_ar_price
@@ -150,7 +151,5 @@ def test_respeta_max_pages():
 
 
 def test_template_sin_categoria_falla():
-    import pytest
-
     with pytest.raises(ValueError):
         list(scrape_category(lambda url: "", "http://x/?PAGE={page}"))

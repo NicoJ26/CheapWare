@@ -67,7 +67,6 @@ Scrapers	    Extraer información de tiendas
 Database	    Guardar productos y precios
 
 
-###### BORRAR ######
 Instalar rustc https://rustup.rs/?utm_source=chatgpt.com
     Seleccioná la opción 1 (Proceed with standard installation). Y dsp sig y sig
     rustc --version
